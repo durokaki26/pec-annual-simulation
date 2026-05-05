@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pec-annual-simulation"
+version = "0.1.0"
+description = "Annual hourly simulation framework for tandem photoelectrochemical (PEC) water splitting."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Dominik Moser" }]
+keywords = ["pec", "water-splitting", "hydrogen", "solar", "tandem", "simulation"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+  "matplotlib>=3.6.0",
+  "numpy>=1.24.0",
+  "pandas>=1.5.0",
+  "pvlib>=0.10.0",
+  "pydantic>=2.0.0",
+  "pyyaml>=6.0",
+  "scipy>=1.10.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.4.1",
+  "ipykernel>=6.29.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/simulation"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
