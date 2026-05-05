@@ -1,0 +1,80 @@
+# GaInP / GaAs tandem PEC baseline configuration
+
+site:
+  name: "Garching"
+  latitude: 48.25
+  longitude: 11.65
+  altitude: 482
+
+geometry:
+  tilt: 30.0
+  azimuth: 180.0
+
+reference_conditions:
+  T_ref: 298.15 # K
+  G_ref: 1000.0 # W/m²
+
+# Cell library
+cells:
+  GaInP_top:
+    Eg: 1.82 # eV
+    j_sc_ref: 0.01366 # A/cm²
+    V_oc_ref: 1.40 # V
+    n: 1.2
+    temp_coeff_jsc: 0.0007 # 1/K
+    temp_coeff_voc: -0.00325 # V/K
+    Rs: 0.1 # Ω·cm²
+
+  GaAs_bottom:
+    Eg: 1.42 # eV
+    j_sc_ref: 0.01366 # A/cm²
+    V_oc_ref: 1.00 # V
+    n: 1.2
+    temp_coeff_jsc: 0.0007 # 1/K
+    temp_coeff_voc: -0.00325 # V/K
+    Rs: 0.1 # Ω·cm²
+
+# Cell configuration
+cell_config:
+  type: "tandem"
+  tandem_mode: "parallel_light"
+  top_cell: "GaInP_top"
+  bottom_cell: "GaAs_bottom"
+
+# Electrochemical kinetics (Butler-Volmer)
+kinetics:
+  her:
+    j0: 1.0e-3 # A/cm²
+    Ea: 0.299 # eV
+    alpha_a: 1.0
+    alpha_c: 1.0
+    n_e: 1
+    T_ref: 298.15
+  oer:
+    j0: 1.88e-11 # A/cm²
+    Ea: 0.504 # eV
+    alpha_a: 1.7
+    alpha_c: 0.1
+    n_e: 1
+    T_ref: 298.15
+
+# Ohmic losses
+ohmic:
+  R_series: 7.0 # Ω·cm²
+
+# Temperature model
+temperature_model:
+  k_temp: 0.01 # K/(W/m²)
+
+# Degradation model
+degradation:
+  enabled: true
+  k_deg: 0.00655717
+  E_a: 0.0
+  T_ref: 298.15
+
+# Simulation settings
+simulation:
+  year: 2023
+  cell_area: 1.0 # m²
+  sth_basis: "deltaG"

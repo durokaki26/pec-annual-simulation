@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "pec-annual-simulation"
-version = "0.1.0"
+version = "1.0.0"
 description = "Annual hourly simulation framework for tandem photoelectrochemical (PEC) water splitting."
 readme = "README.md"
 requires-python = ">=3.9"

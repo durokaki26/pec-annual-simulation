@@ -16,7 +16,7 @@ from pathlib import Path
 from simulation.config import SimulationConfig
 
 
-CONFIG_PATH = Path(__file__).resolve().parents[1] / "config" / "baseline_tandem.yaml"
+CONFIG_PATH = Path(__file__).resolve().parents[1] / "config" / "base_scenario.yaml"
 
 
 def main() -> None:

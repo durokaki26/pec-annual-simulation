@@ -61,7 +61,7 @@ from simulation.config import SimulationConfig
 from simulation.pipeline import run_annual_simulation
 from simulation.weather import PVGISWeatherSource
 
-config = SimulationConfig.from_yaml("config/baseline_tandem.yaml")
+config = SimulationConfig.from_yaml("config/base_scenario.yaml")
 
 weather = PVGISWeatherSource().fetch(site=..., year=2023, geometry=...)
 
@@ -97,7 +97,7 @@ src/simulation/
 └── pipeline/        # Annual simulation orchestration
 
 tests/                       # Mirrors src/ structure
-config/baseline_tandem.yaml  # Example tandem configuration
+config/base_scenario.yaml  # Example tandem configuration
 examples/quickstart.py       # Smoke test
 concept_documentation/       # Developer-facing API reference and design notes
 ```
