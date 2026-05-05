@@ -1,5 +1,5 @@
-# Example configuration for baseline tandem PEC cell
-# Location: Berlin, Germany
+# Example configuration for a baseline tandem PEC cell.
+# Values are illustrative placeholders for demonstration only.
 
 site:
   latitude: 52.52
@@ -13,21 +13,17 @@ cells:
     Eg: 1.8 # eV - higher bandgap absorber
     j_sc_ref: 0.018 # A/cm² at reference conditions
     V_oc_ref: 1.08 # V at reference conditions
-    n: 1.0 # Diode ideality factor
-    temp_coeff_jsc: 0.0001 # 1/K (~0.01%/K)
-    temp_coeff_voc: -0.0011 # V/K (~-1.1 mV/K for single junction)
-    source: "Example data - replace with actual DOI or citation"
-    notes: "Higher bandgap material for top cell. These are placeholder values."
+    n: 1.0 # diode ideality factor
+    temp_coeff_jsc: 0.0001 # 1/K
+    temp_coeff_voc: -0.0011 # V/K
 
   low_eg_cell:
     Eg: 1.1 # eV - lower bandgap absorber
     j_sc_ref: 0.020 # A/cm² at reference conditions (current-limiting)
     V_oc_ref: 0.72 # V at reference conditions
-    n: 1.0 # Diode ideality factor
-    temp_coeff_jsc: 0.0001 # 1/K (~0.01%/K)
-    temp_coeff_voc: -0.0009 # V/K (~-0.9 mV/K for single junction)
-    source: "Example data - replace with actual DOI or citation"
-    notes: "Lower bandgap material for bottom cell. These are placeholder values."
+    n: 1.0 # diode ideality factor
+    temp_coeff_jsc: 0.0001 # 1/K
+    temp_coeff_voc: -0.0009 # V/K
 
 # Geometry and reference conditions
 geometry:
@@ -36,37 +32,37 @@ geometry:
 
 reference_conditions:
   G_ref: 1000.0 # W/m² - standard test condition irradiance
-  T_ref: 298.15 # K (25°C) - standard test condition temperature
+  T_ref: 298.15 # K (25 °C) - standard test condition temperature
 
 # Cell configuration - how cells are connected
 cell_config:
   type: "tandem" # "tandem" or "single"
   tandem_mode: "parallel_light" # "parallel_light" or "stacked"
-  top_cell: "high_eg_cell" # Reference to cell in cells dict
-  bottom_cell: "low_eg_cell" # Reference to cell in cells dict
+  top_cell: "high_eg_cell"
+  bottom_cell: "low_eg_cell"
 
 kinetics:
-  # Hydrogen Evolution Reaction (HER, cathode)
+  # Hydrogen evolution reaction (HER, cathode)
   her:
-    j0: 1.0e-3 # A/cm² - Pt catalyst (Rieth/base_scenario value)
-    Ea: 0.161 # eV - Activation energy (15.5 kJ/mol)
-    alpha: 0.5 # Charge transfer coefficient
+    j0: 1.0e-3 # A/cm²
+    Ea: 0.161 # eV
+    alpha: 0.5 # charge transfer coefficient
     T_ref: 298.15 # K
-  # Oxygen Evolution Reaction (OER, anode)
+  # Oxygen evolution reaction (OER, anode)
   oer:
-    j0: 1.0e-11 # A/cm² - IrO2 catalyst (Rieth/base_scenario value)
-    Ea: 0.694 # eV - Activation energy (67 kJ/mol)
-    alpha: 0.5 # Charge transfer coefficient
+    j0: 1.0e-11 # A/cm²
+    Ea: 0.694 # eV
+    alpha: 0.5 # charge transfer coefficient
     T_ref: 298.15 # K
 
 ohmic:
-  R_series: 7.0 # Ω·cm² - electrolyte + contacts (Rieth/base_scenario value)
+  R_series: 7.0 # Ω·cm² - electrolyte + contacts
 
 temperature_model:
-  k_temp: 0.01 # K/(W/m²) - Moderate water-cooled reactor
+  k_temp: 0.01 # K/(W/m²)
 
 simulation:
   year: 2023
   cell_area: 1.0 # m²
-  sth_basis: "HHV" # Use higher heating value
+  sth_basis: "deltaG" # Gibbs free energy basis (PEC convention)
   output_dir: "results/baseline_tandem"
