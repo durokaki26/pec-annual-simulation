@@ -1,5 +1,7 @@
 # PEC Annual Simulation
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20040121.svg)](https://doi.org/10.5281/zenodo.20040121)
+
 A physically grounded, hourly-resolved annual simulation framework for tandem
 photoelectrochemical (PEC) water splitting. It computes the operating point and
 hydrogen production for every hour of a meteorological year, accounting for
@@ -170,11 +172,16 @@ MIT License — see [LICENSE](LICENSE).
 
 ## Citation
 
-If you use this code in academic work, please cite the accompanying thesis:
+If you use this code in academic work, please cite both the software and the
+accompanying thesis.
+
+Software:
+
+> Moser, D. (2026). *PEC Annual Simulation* (v1.0.0) [Computer software].
+> Zenodo. https://doi.org/10.5281/zenodo.20040121
+
+Thesis:
 
 > Moser, D. (2026). *Annual Modelling of PEC Systems: Sensitivity and
 > Comparative Studies for Hydrogen Production.* Master's thesis, Technical
 > University of Munich.
-
-A Zenodo DOI snapshot of the thesis-submission state will be added here once
-published.
